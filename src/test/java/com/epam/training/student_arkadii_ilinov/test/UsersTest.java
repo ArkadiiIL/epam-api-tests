@@ -1,20 +1,17 @@
-package com.epam.training.student_arkadii_ilinov;
+package com.epam.training.student_arkadii_ilinov.test;
 
+import com.epam.training.student_arkadii_ilinov.service.UsersService;
 import org.junit.jupiter.api.Test;
 
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
 
-class UserTest extends BaseApiTest {
-    private static final String USERS_PATH = "/users";
+class UsersTest {
+    private final UsersService usersService = new UsersService();
 
     @Test
     void getUsersShouldReturn200() {
-        given()
-                .spec(REQUEST_SPEC)
-                .when()
-                .get(USERS_PATH)
+        usersService.getUsers()
                 .then()
                 .assertThat()
                 .statusCode(200);
@@ -24,10 +21,7 @@ class UserTest extends BaseApiTest {
     void getUsersShouldReturnJsonContentType() {
         String headerName = "Content-Type";
         String expectedContentType = "application/json; charset=utf-8";
-        given()
-                .spec(REQUEST_SPEC)
-                .when()
-                .get(USERS_PATH)
+        usersService.getUsers()
                 .then()
                 .assertThat()
                 .header(headerName, notNullValue())
@@ -36,10 +30,7 @@ class UserTest extends BaseApiTest {
 
     @Test
     void getUsersShouldReturnTenUsers() {
-        given()
-                .spec(REQUEST_SPEC)
-                .when()
-                .get(USERS_PATH)
+        usersService.getUsers()
                 .then()
                 .assertThat()
                 .body("$", hasSize(10));
